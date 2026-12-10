@@ -173,9 +173,34 @@ function makeSolidCard(card, item) {
 }
 
 // ─── GITHUB CUSTOM CARD ───────────────────────────────────────────────────────
-// Profile data cached in localStorage for 1 hour to avoid API rate limits.
-// Stats images from github-readme-stats.vercel.app and streak-stats.demolab.com.
+// Loads nothing from third parties until the visitor clicks: the profile comes
+// from api.github.com (cached in localStorage for 1 hour) and the streak image
+// from streak-stats.demolab.com. The click is remembered in localStorage.
+const GH_CONSENT_KEY = "gh_consent";
+
+function hasGithubConsent() {
+    try { return localStorage.getItem(GH_CONSENT_KEY) === "1"; } catch (_) { return false; }
+}
+
 async function buildGithubCard(card, username) {
+    if (hasGithubConsent()) return loadGithubCard(card, username);
+    card.innerHTML = `
+        <div class="gh-loading gh-gate">
+            <i class="fa-brands fa-github" style="font-size:2.5rem"></i>
+            <button type="button" class="gh-gate-btn">${window.t("bento.gh_load")}</button>
+            <p class="gh-gate-note">${window.t("bento.gh_note")}</p>
+        </div>
+        <div class="card-corner-icon"><i class="fa-brands fa-github"></i></div>
+    `;
+    card.querySelector(".gh-gate-btn").addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        try { localStorage.setItem(GH_CONSENT_KEY, "1"); } catch (_) { /* ignore */ }
+        loadGithubCard(card, username);
+    });
+}
+
+async function loadGithubCard(card, username) {
     card.innerHTML = `<div class="gh-loading"><i class="fa-brands fa-github gh-spinner"></i></div>`;
 
     // Shared colour palette matching site theme

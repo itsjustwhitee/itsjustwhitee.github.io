@@ -175,6 +175,8 @@
             'bento.header_label': "// justwhitee's bento",
             'bento.bio':          'Tech enthusiast 👾 | Computer Engineering (M.Sc. WIP) 🧑‍💻 | DIY electronics &amp; 3D printing 🔧 | Foodie 🍣 | Graphic design &amp; caricatures for fun 🖱️',
             'bento.cta':          'Let\'s work together, or just chat about tech. Reach out!💡',
+            'bento.gh_load':      'Show my GitHub stats',
+            'bento.gh_note':      'Clicking loads data from GitHub and streak-stats.demolab.com, which will see your IP address.',
             'bento.footer_copy':  '&copy; YEAR Matteo Fontolan<br>Caricatures, illustrations and graphic design are copyrighted: ask before reusing them.<br>Code, repositories and other works/assets are <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (unless stated otherwise): knowledge is meant to be shared.',
 
             'card.telegram.title':   'Contact Me ✍️',
@@ -372,6 +374,8 @@
             'bento.header_label': '// justwhitee\'s bento',
             'bento.bio':          'Appassionato di tech 👾 | Ingegneria Informatica (Magistrale WIP) 🧑‍💻 | DIY elettronica e stampa 3D 🔧 | Foodie 🍣 | Grafica e caricature per hobby 🖱️',
             'bento.cta':          'Collaboriamo o parliamo di tech. Contattami!💡',
+            'bento.gh_load':      'Mostra le statistiche GitHub',
+            'bento.gh_note':      'Il clic carica dati da GitHub e da streak-stats.demolab.com, che vedranno il tuo indirizzo IP.',
             'bento.footer_copy':  '&copy; YEAR Matteo Fontolan<br>Caricature, illustrazioni e grafica sono protette da copyright. Non riprodurre senza permesso esplicito.<br>Codice, repository e altri lavori/asset sono <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (salvo diversa indicazione): la conoscenza va condivisa.',
 
             'card.telegram.title':   'Contattami ✍️',
