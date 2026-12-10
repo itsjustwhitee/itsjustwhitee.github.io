@@ -181,6 +181,7 @@
                         '<i class="fa-brands fa-linkedin"></i> @justwhitee' +
                     '</a>' +
                 '</div>' +
+                '<a class="footer-privacy" href="' + r('privacy/') + '">privacy</a>' +
             '</div>';
     }
 

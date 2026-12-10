@@ -248,6 +248,13 @@ a { color: inherit; text-decoration: none; }
     display: flex; align-items: center; gap: 5px;
 }
 .footer-sep { font-size: 0.55rem; color: rgba(255,255,255,0.3); }
+/* Kept quiet on purpose: on its own line, grey instead of accent. */
+.footer-privacy {
+    margin-top: -8px;
+    font-size: 0.6rem; color: rgba(255,255,255,0.4);
+    transition: color 0.2s ease;
+}
+.footer-privacy:hover, .footer-privacy:focus-visible { color: rgba(255,255,255,0.7); }
 .footer-back {
     font-size: 0.65rem; color: rgba(var(--accent-bright-rgb),0.5);
     display: inline-flex; align-items: center; gap: 6px;
@@ -610,8 +617,9 @@ a, button { touch-action: manipulation; }
     .nav-crumb-menu     { margin-top: 13px; }
     .nav-crumb-current { font-size: 0.58rem; letter-spacing: 0.03em; }
     .nav-crumb-row      { padding: 4px 9px; gap: 5px; }
-    /* Footer: stack links vertically on tiny screens */
-    .footer-links { flex-direction: column; gap: 8px; }
+    /* Footer: links stay on one row while they fit and wrap otherwise; the
+       "//" separators would dangle at line ends, so the gap replaces them */
+    .footer-links { gap: 8px 16px; }
     .footer-sep   { display: none; }
     .footer-copy  { font-size: 0.62rem; padding: 0 12px; }
 }
