@@ -1,5 +1,5 @@
 // Keeps the shared <head> boilerplate (charset/viewport, shared.css, Font
-// Awesome, Google Fonts, favicons/manifest/theme-color, components.js+i18n.js)
+// Awesome, self-hosted fonts, favicons/manifest/theme-color, components.js+i18n.js)
 // in sync across every page, sourced from partials/shared-head.html.
 //
 // Each page's <head> has a marker pair:
@@ -30,6 +30,7 @@ const PAGES = [
     { file: 'cv/index.html', root: '../' },
     { file: 'projects/index.html', root: '../' },
     { file: 'toolbox/index.html', root: '../' },
+    { file: 'privacy/index.html', root: '../' },
 ];
 
 function render(root) {
