@@ -33,7 +33,7 @@
             // ── Home: hero ───────────────────────────────────────────────────
             'hero.eyebrow':      '// hello world it\'s justwhitee',
             'hero.role_tag':     'MSc Computer Engineering · Università di Bologna',
-            'hero.desc':         "I work on projects that mix hardware and software: I like getting my hands dirty (and often frustrated) with Edge and IoT systems, GPUs, and the occasional DIY build. I'm endlessly curious, and convinced you never really know something until you understand exactly how it works underneath.",
+            'hero.desc':         "I work on projects that mix hardware and software. I like getting my hands dirty (and often frustrated) with Edge and IoT systems, GPUs, and the occasional DIY build. I'm endlessly curious, and convinced you never really know something until you understand exactly how it works underneath.",
             'hero.btn_projects': 'View Projects',
             'hero.btn_cv':       'Curriculum',
             'hero.scroll':       'scroll',
@@ -43,7 +43,7 @@
             'about.title':   'Engineer on paper,<br><span class="accent">tinkerer at heart</span>',
             'about.badge':   'BSc grade',
             'about.p1':      "I'm a Computer Engineering student at the University of Bologna (Alma Mater Studiorum), currently pursuing my Master's Degree, but I originally come from a small, quiet town (really!) in Italy.",
-            'about.p2':      "I like understanding how things actually work, and that curiosity is basically what got me here: from real-time systems to IoT, to AI, and much more.",
+            'about.p2':      "I like understanding how things actually work, and that curiosity is basically what got me here, from real-time systems to IoT, to AI, and much more.",
             'about.p3_html': "When I'm not staring at a terminal, I'm likely eating sushi 🍣, drawing caricatures, overthinking a graphic design layout 🖱️, or lately tinkering with 3D printing and electronics 🔧.<br> I believe <em>knowledge is worthless if it's not shared</em>.",
 
             // ── Home: projects ───────────────────────────────────────────────
@@ -53,7 +53,7 @@
             'projects.contrib_label': 'with',
             'projects.view_all':      'View all projects',
             'projects.page_label':    '// projects',
-            'projects.page_sub':      "Everything I've built: university coursework, internships, and personal experiments. The home page only shows a few highlights; this is the full list.",
+            'projects.page_sub':      "Everything I've built, from university coursework and internships to personal experiments. The home page only shows a few highlights. Here is the full list.",
             'projects.view_grid':     'View as grid',
             'projects.view_circuit':  'View as circuit',
             'projects.close':         'Close',
@@ -94,11 +94,11 @@
 
             'proj.edgecv.badge':      'Internship · Thesis',
             'proj.edgecv.tagline':    '🛡️ AI-Driven Contextual Safety System for Industry 5.0',
-            'proj.edgecv.desc':       'Modular Computer Vision system replacing physical safety barriers. Deployed on NVIDIA Jetson AGX Orin: YOLO + UniDepth/DepthAnything over ONNX Runtime, robot control via RTDE, real-time proximity awareness for Universal Robots.',
+            'proj.edgecv.desc':       'Modular Computer Vision system replacing physical safety barriers. Deployed on NVIDIA Jetson AGX Orin with YOLO + UniDepth/DepthAnything over ONNX Runtime, robot control via RTDE and real-time proximity awareness for Universal Robots.',
             'proj.edgecv.stat1_lbl':  'Inference',
             'proj.edgecv.stat1_desc': 'on Jetson AGX Orin via TensorRT',
             'proj.edgecv.stat2_lbl':  'Architecture',
-            'proj.edgecv.stat2_desc': 'Super-repo with Git Submodules: strict decoupling of Vision and Robot Control components.',
+            'proj.edgecv.stat2_desc': 'Super-repo with Git Submodules, with Vision and Robot Control strictly decoupled.',
 
             'proj.hash.badge':   'MSc Course',
             'proj.hash.tagline': '🔓 Multi-Platform SHA-256 Parallel Cracking Suite',
@@ -106,19 +106,19 @@
 
             'proj.rack.badge':   'Personal',
             'proj.rack.tagline': '❄️ Smart Cooling &amp; IoT Ecosystem',
-            'proj.rack.desc':    'Custom cooling system for a DIY network rack on ESP32-S3. Decoupled: C++ REST firmware + Nginx/Docker frontend. Dynamic PWM fan control, OLED night-mode display, real-time web dashboard.',
+            'proj.rack.desc':    'Custom cooling system for a DIY network rack on ESP32-S3. Decoupled, with C++ REST firmware and an Nginx/Docker frontend. Dynamic PWM fan control, OLED night-mode display, real-time web dashboard.',
 
             'proj.slice.badge':   'Personal',
             'proj.slice.tagline': '🧾 Split Shared Receipts, Down to the Cent',
-            'proj.slice.desc':    'Mobile-first PWA for splitting a shared receipt (photo, PDF, or manual entry) among multiple people, item by item. Fully static and offline-capable: OCR and parsing run client-side, no backend, no accounts.',
+            'proj.slice.desc':    'Mobile-first PWA for splitting a shared receipt (photo, PDF, or manual entry) among multiple people, item by item. Fully static and offline-capable. OCR and parsing run client-side, with no backend and no accounts.',
 
             'proj.notes.badge':   'Open Source',
             'proj.notes.tagline': '📝 A Modern Typst Template for University Notes',
-            'proj.notes.desc':    'Typst template for clean lecture notes: styled cover page, automatic table of contents, callouts and inline annotations. Published on Typst Universe, used in several course-note repos including ICCBD-notes.',
+            'proj.notes.desc':    'Typst template for clean lecture notes, with a styled cover page, automatic table of contents, callouts and inline annotations. Published on Typst Universe, used in several course-note repos including ICCBD-notes.',
 
             'proj.spaghetti.badge':   'Open Source',
             'proj.spaghetti.tagline': '🍝 Monitor, Slice and Print from Your Phone',
-            'proj.spaghetti.desc':    'Phone-first web app to run your 3D printers: share a model or a link, place it on the plate in 3D, slice it with the OrcaSlicer CLI (multi-colour and filament mapping included) and print. A queue with timed starts, live status, camera and timelapses keep an eye on every print. Printers plug in through adapters; the first one supports the Elegoo Centauri Carbon 2.',
+            'proj.spaghetti.desc':    'Phone-first web app to run your 3D printers. Share a model or a link, place it on the plate in 3D, slice it with the OrcaSlicer CLI (multi-colour and filament mapping included) and print. A queue with timed starts, live status, camera and timelapses keep an eye on every print. Printers plug in through adapters; the first one supports the Elegoo Centauri Carbon 2.',
 
             // ── Home: skills ─────────────────────────────────────────────────
             'skills.label': '// 03 · skills',
@@ -135,7 +135,7 @@
             'exp.eyecan.role':    'Analyst Programmer / AI Integration Engineer',
             'exp.eyecan.company': 'EyeCan',
             'exp.eyecan.location': '· Bologna, IT',
-            'exp.eyecan.desc':    'Practical implementation of ideas: software development, integration of AI models, and direct hands-on management of hardware components.',
+            'exp.eyecan.desc':    'Practical implementation of ideas, from software development and AI model integration to hands-on management of hardware components.',
 
             'exp.tutor.period':  'may 2025 - now',
             'exp.tutor.role':    'Didactic Tutor',
@@ -147,7 +147,7 @@
             'exp.birex.role':    'Computer Vision Engineer Intern',
             'exp.birex.company': 'BI-REX Competence Center',
             'exp.birex.location': '· Bologna, IT',
-            'exp.birex.desc':    'Development of the EdgeCV4Safety framework on the industrial pilot line: optimized computer vision pipelines integrated with collaborative robotics UR.',
+            'exp.birex.desc':    'Development of the EdgeCV4Safety framework on the industrial pilot line, with optimized computer vision pipelines integrated with collaborative robotics UR.',
 
             'edu.msc.period': 'oct 2025 - in progress',
             'edu.msc.degree': 'Master Degree<br>Computer Engineering',
@@ -170,7 +170,7 @@
             'cta.desc':  "I'm open to internships, collaborations, and interesting projects. If you have an idea or just want to chat tech, I'm always up for it.",
 
             // ── Home: footer ─────────────────────────────────────────────────
-            'home.footer_copy': '&copy; YEAR Matteo Fontolan<br>Caricatures, illustrations and graphic design are copyrighted: ask before reusing them.<br>Code and repositories are <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (unless stated otherwise): knowledge is meant to be shared.',
+            'home.footer_copy': '&copy; YEAR Matteo Fontolan<br>Caricatures, illustrations and graphic design are copyrighted, so ask before reusing them.<br>Code and repositories are <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (unless stated otherwise), because knowledge is meant to be shared.',
 
             // ── Bento ────────────────────────────────────────────────────────
             'bento.header_label': "// justwhitee's bento",
@@ -178,7 +178,7 @@
             'bento.cta':          'Let\'s work together, or just chat about tech. Reach out!💡',
             'bento.gh_load':      'Show my GitHub stats',
             'bento.gh_note':      'Clicking loads data from GitHub and streak-stats.demolab.com, which will see your IP address.',
-            'bento.footer_copy':  '&copy; YEAR Matteo Fontolan<br>Caricatures, illustrations and graphic design are copyrighted: ask before reusing them.<br>Code, repositories and other works/assets are <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (unless stated otherwise): knowledge is meant to be shared.',
+            'bento.footer_copy':  '&copy; YEAR Matteo Fontolan<br>Caricatures, illustrations and graphic design are copyrighted, so ask before reusing them.<br>Code, repositories and other works/assets are <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (unless stated otherwise), because knowledge is meant to be shared.',
 
             'card.telegram.title':   'Contact Me ✍️',
             'card.telegram.desc':    'Collaborations? Reach out here or at matteo.fontolan@justwhitee.com',
@@ -207,7 +207,7 @@
             'contacts.btn.call':     'Call',
             'contacts.btn.save':     'Save Contact',
             'contacts.footer_back':  '← back to bento',
-            'contacts.footer_copy': '&copy; YEAR Matteo Fontolan<br>Caricatures, illustrations and graphic design are copyrighted: ask before reusing them.<br>Code and repositories are <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (unless stated otherwise): knowledge is meant to be shared.',
+            'contacts.footer_copy': '&copy; YEAR Matteo Fontolan<br>Caricatures, illustrations and graphic design are copyrighted, so ask before reusing them.<br>Code and repositories are <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (unless stated otherwise), because knowledge is meant to be shared.',
             'contacts.wa_msg':       'Hi Matteo, I found something of yours! 👋',
 
             // ── CV ────────────────────────────────────────────────────────────
@@ -218,7 +218,7 @@
             'cv.btn_download': 'Download CV',
             'cv.btn_open':     'Open in new tab',
             'cv.footer_back':  'back to home',
-            'cv.footer_copy': '&copy; YEAR Matteo Fontolan<br>Caricatures, illustrations and graphic design are copyrighted: ask before reusing them.<br>Code and repositories are <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (unless stated otherwise): knowledge is meant to be shared.',
+            'cv.footer_copy': '&copy; YEAR Matteo Fontolan<br>Caricatures, illustrations and graphic design are copyrighted, so ask before reusing them.<br>Code and repositories are <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (unless stated otherwise), because knowledge is meant to be shared.',
         },
         it: {
             // ── Home: nav ────────────────────────────────────────────────────
@@ -233,7 +233,7 @@
             // ── Home: hero ───────────────────────────────────────────────────
             'hero.eyebrow':      '// hello world it\'s justwhitee',
             'hero.role_tag':     'Ing. Informatica Magistrale · Università di Bologna',
-            'hero.desc':         "Mi occupo di progetti che coinvolgono sia hardware che software: mi piace sporcarmi le mani e litigare con sistemi Edge e IoT, GPU, e qualche progetto DIY. Sono molto curioso, e convinto che non si conosca davvero qualcosa finché non si capisce esattamente come funziona all'interno.",
+            'hero.desc':         "Mi occupo di progetti che coinvolgono sia hardware che software. Mi piace sporcarmi le mani e litigare con sistemi Edge e IoT, GPU, e qualche progetto DIY. Sono molto curioso, e convinto che non si conosca davvero qualcosa finché non si capisce esattamente come funziona all'interno.",
             'hero.btn_projects': 'Vai ai Progetti',
             'hero.btn_cv':       'Curriculum',
             'hero.scroll':       'scorri',
@@ -243,7 +243,7 @@
             'about.title':   'Ingegnere sulla carta,<br><span class="accent">smanettone dentro</span>',
             'about.badge':   'voto triennale',
             'about.p1':      "Sono uno studente di Ingegneria Informatica all'Università di Bologna (Alma Mater Studiorum), attualmente in Magistrale, ma vengo da un piccolo e tranquillo paesino (davvero!) italiano.",
-            'about.p2':      "Mi piace capire come funzionano davvero le cose, e alla fine è quello che mi ha portato a lavorare un po' su tutto: dai sistemi real-time all'IoT, all'IA a molto altro ancora.",
+            'about.p2':      "Mi piace capire come funzionano davvero le cose, e alla fine è quello che mi ha portato a lavorare un po' su tutto, dai sistemi real-time all'IoT, all'IA a molto altro ancora.",
             'about.p3_html': "Quando non fisso un terminale, probabilmente sto mangiando sushi🍣, disegnando caricature, perfezionando qualche layout🖱️, o ultimamente smanettando con stampa 3D ed elettronica 🔧.<br>Credo che <em>la conoscenza non valga nulla se non viene condivisa</em>.",
 
             // ── Home: projects ───────────────────────────────────────────────
@@ -253,7 +253,7 @@
             'projects.contrib_label': 'con',
             'projects.view_all':      'Vedi tutti i progetti',
             'projects.page_label':    '// progetti',
-            'projects.page_sub':      "Tutto quello che ho costruito: corsi universitari, tirocini ed esperimenti personali. La home mostra solo alcuni punti salienti, qui trovi la lista completa.",
+            'projects.page_sub':      "Tutto quello che ho costruito, dai corsi universitari ai tirocini fino agli esperimenti personali. La home mostra solo alcuni punti salienti, qui trovi la lista completa.",
             'projects.view_grid':     'Vedi come griglia',
             'projects.view_circuit':  'Vedi come circuito',
             'projects.close':         'Chiudi',
@@ -294,31 +294,31 @@
 
             'proj.edgecv.badge':      'Tirocinio · Tesi',
             'proj.edgecv.tagline':    '🛡️ Sistema di Sicurezza Contestuale AI-Driven per Industry 5.0',
-            'proj.edgecv.desc':       'Sistema modulare di Computer Vision per sostituire le barriere di sicurezza fisiche. Implementato su NVIDIA Jetson AGX Orin: YOLO + UniDepth/DepthAnything via ONNX Runtime, controllo robot via RTDE, rilevamento prossimità in tempo reale per Universal Robots.',
+            'proj.edgecv.desc':       'Sistema modulare di Computer Vision per sostituire le barriere di sicurezza fisiche. Implementato su NVIDIA Jetson AGX Orin con YOLO + UniDepth/DepthAnything via ONNX Runtime, controllo robot via RTDE e rilevamento prossimità in tempo reale per Universal Robots.',
             'proj.edgecv.stat1_lbl':  'Inferenza',
             'proj.edgecv.stat1_desc': 'su Jetson AGX Orin via TensorRT',
             'proj.edgecv.stat2_lbl':  'Architettura',
-            'proj.edgecv.stat2_desc': 'Super-repo con Git Submodules: disaccoppiamento rigoroso dei componenti Vision e Controller.',
+            'proj.edgecv.stat2_desc': 'Super-repo con Git Submodules, con i componenti Vision e Controller rigorosamente disaccoppiati.',
 
             'proj.hash.badge':   'Corso Magistrale',
             'proj.hash.tagline': '🔓 Suite Multi-Piattaforma per Cracking SHA-256 Parallelo',
-            'proj.hash.desc':    'Cracker SHA-256 ad alte prestazioni che confronta NVIDIA CUDA, AMD ROCm/HIP e CPU multi-core via OpenMP. Ottimizzazioni kernel: constant memory, loop unrolling e scheduling dinamico del lavoro.',
+            'proj.hash.desc':    'Cracker SHA-256 ad alte prestazioni che confronta NVIDIA CUDA, AMD ROCm/HIP e CPU multi-core via OpenMP. Ottimizzazioni kernel con constant memory, loop unrolling e scheduling dinamico del lavoro.',
 
             'proj.rack.badge':   'Personale',
             'proj.rack.tagline': '❄️ Raffreddamento Intelligente &amp; Ecosistema IoT',
-            'proj.rack.desc':    'Sistema di raffreddamento personalizzato per un rack di rete DIY su ESP32-S3. Architettura disaccoppiata: firmware C++ REST + frontend Nginx/Docker. Controllo PWM dinamico delle ventole, display OLED night-mode, dashboard web in tempo reale.',
+            'proj.rack.desc':    'Sistema di raffreddamento personalizzato per un rack di rete DIY su ESP32-S3. Architettura disaccoppiata, con firmware C++ REST e frontend Nginx/Docker. Controllo PWM dinamico delle ventole, display OLED night-mode, dashboard web in tempo reale.',
 
             'proj.slice.badge':   'Personale',
             'proj.slice.tagline': '🧾 Dividi Scontrini Condivisi, Fino al Centesimo',
-            'proj.slice.desc':    'PWA mobile-first per dividere uno scontrino condiviso (foto, PDF o inserimento manuale) tra più persone, articolo per articolo. Completamente statica e offline: OCR e parsing lato client, nessun backend, nessun account.',
+            'proj.slice.desc':    'PWA mobile-first per dividere uno scontrino condiviso (foto, PDF o inserimento manuale) tra più persone, articolo per articolo. Completamente statica e offline. OCR e parsing lato client, nessun backend e nessun account.',
 
             'proj.notes.badge':   'Open Source',
             'proj.notes.tagline': '📝 Un Template Typst Moderno per Appunti Universitari',
-            'proj.notes.desc':    'Template Typst per appunti puliti e ordinati: copertina personalizzata, indice automatico, callout e annotazioni inline. Pubblicato su Typst Universe, usato in diversi repository di appunti tra cui ICCBD-notes.',
+            'proj.notes.desc':    'Template Typst per appunti puliti e ordinati, con copertina personalizzata, indice automatico, callout e annotazioni inline. Pubblicato su Typst Universe, usato in diversi repository di appunti tra cui ICCBD-notes.',
 
             'proj.spaghetti.badge':   'Open Source',
             'proj.spaghetti.tagline': '🍝 Monitora, Slicing e Stampa dal Telefono',
-            'proj.spaghetti.desc':    'Web app mobile-first per gestire le stampanti 3D: condividi un modello o un link, posizionalo sul piatto in 3D, fai lo slicing con la CLI di OrcaSlicer (multicolore e mappatura dei filamenti inclusi) e stampa. Una coda con avvii programmati, stato in diretta, camera e timelapse tengono d\'occhio ogni stampa. Le stampanti si collegano tramite adapter; il primo supporta la Elegoo Centauri Carbon 2.',
+            'proj.spaghetti.desc':    'Web app mobile-first per gestire le stampanti 3D. Condividi un modello o un link, posizionalo sul piatto in 3D, fai lo slicing con la CLI di OrcaSlicer (multicolore e mappatura dei filamenti inclusi) e stampa. Una coda con avvii programmati, stato in diretta, camera e timelapse tengono d\'occhio ogni stampa. Le stampanti si collegano tramite adapter; il primo supporta la Elegoo Centauri Carbon 2.',
 
             // ── Home: skills ─────────────────────────────────────────────────
             'skills.label': '// 03 · competenze',
@@ -335,7 +335,7 @@
             'exp.eyecan.role':    'Analista Programmatore / AI Integration Engineer',
             'exp.eyecan.company': 'EyeCan',
             'exp.eyecan.location': '· Bologna, IT',
-            'exp.eyecan.desc':    'Implementazione concreta delle idee: sviluppo del software, integrazione di modelli di intelligenza artificiale e gestione diretta dei componenti hardware.',
+            'exp.eyecan.desc':    'Implementazione concreta delle idee, dallo sviluppo software all\'integrazione di modelli di intelligenza artificiale fino alla gestione diretta dei componenti hardware.',
 
             'exp.tutor.period':  'mag 2025 - oggi',
             'exp.tutor.role':    'Tutor Didattico',
@@ -347,7 +347,7 @@
             'exp.birex.role':    'Computer Vision Engineer Intern',
             'exp.birex.company': 'BI-REX Competence Center',
             'exp.birex.location': '· Bologna, IT',
-            'exp.birex.desc':    'Sviluppo del framework EdgeCV4Safety sulla linea pilota industriale: pipeline di computer vision ottimizzate integrate con la robotica collaborativa UR.',
+            'exp.birex.desc':    'Sviluppo del framework EdgeCV4Safety sulla linea pilota industriale, con pipeline di computer vision ottimizzate integrate con la robotica collaborativa UR.',
 
             'edu.msc.period': 'ott 2025 - in corso',
             'edu.msc.degree': 'Laurea Magistrale<br>Ingegneria Informatica',
@@ -370,7 +370,7 @@
             'cta.desc':  "Sono aperto a tirocini, collaborazioni e progetti interessanti. Se hai un'idea o vuoi semplicemente parlare di tech, sono sempre disponibile 👀",
 
             // ── Home: footer ─────────────────────────────────────────────────
-            'home.footer_copy': '&copy; YEAR Matteo Fontolan<br>Caricature, illustrazioni e grafica sono protette da copyright. Non riprodurre senza permesso esplicito.<br>Codice e repository sono <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (salvo diversa indicazione): la conoscenza va condivisa.',
+            'home.footer_copy': '&copy; YEAR Matteo Fontolan<br>Caricature, illustrazioni e grafica sono protette da copyright. Non riprodurre senza permesso esplicito.<br>Codice e repository sono <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (salvo diversa indicazione), perché la conoscenza va condivisa.',
 
             // ── Bento ────────────────────────────────────────────────────────
             'bento.header_label': '// justwhitee\'s bento',
@@ -378,7 +378,7 @@
             'bento.cta':          'Collaboriamo o parliamo di tech. Contattami!💡',
             'bento.gh_load':      'Mostra le statistiche GitHub',
             'bento.gh_note':      'Il clic carica dati da GitHub e da streak-stats.demolab.com, che vedranno il tuo indirizzo IP.',
-            'bento.footer_copy':  '&copy; YEAR Matteo Fontolan<br>Caricature, illustrazioni e grafica sono protette da copyright. Non riprodurre senza permesso esplicito.<br>Codice, repository e altri lavori/asset sono <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (salvo diversa indicazione): la conoscenza va condivisa.',
+            'bento.footer_copy':  '&copy; YEAR Matteo Fontolan<br>Caricature, illustrazioni e grafica sono protette da copyright. Non riprodurre senza permesso esplicito.<br>Codice, repository e altri lavori/asset sono <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (salvo diversa indicazione), perché la conoscenza va condivisa.',
 
             'card.telegram.title':   'Contattami ✍️',
             'card.telegram.desc':    'Collaborazioni? Scrivimi qui o a matteo.fontolan@justwhitee.com',
@@ -407,7 +407,7 @@
             'contacts.btn.call':     'Chiama',
             'contacts.btn.save':     'Salva Contatto',
             'contacts.footer_back':  '← torna al bento',
-            'contacts.footer_copy': '&copy; YEAR Matteo Fontolan<br>Caricature, illustrazioni e grafica sono protette da copyright. Non riprodurre senza permesso esplicito.<br>Codice e repository sono <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (salvo diversa indicazione): la conoscenza va condivisa.',
+            'contacts.footer_copy': '&copy; YEAR Matteo Fontolan<br>Caricature, illustrazioni e grafica sono protette da copyright. Non riprodurre senza permesso esplicito.<br>Codice e repository sono <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (salvo diversa indicazione), perché la conoscenza va condivisa.',
             'contacts.wa_msg':       'Ciao Matteo, ho trovato il tuo oggetto! 👋',
 
             // ── CV ────────────────────────────────────────────────────────────
@@ -418,7 +418,7 @@
             'cv.btn_download': 'Scarica il CV',
             'cv.btn_open':     'Apri in una nuova scheda',
             'cv.footer_back':  'torna alla home',
-            'cv.footer_copy': '&copy; YEAR Matteo Fontolan<br>Caricature, illustrazioni e grafica sono protette da copyright. Non riprodurre senza permesso esplicito.<br>Codice e repository sono <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (salvo diversa indicazione): la conoscenza va condivisa.',
+            'cv.footer_copy': '&copy; YEAR Matteo Fontolan<br>Caricature, illustrazioni e grafica sono protette da copyright. Non riprodurre senza permesso esplicito.<br>Codice e repository sono <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">copyleft</a> (salvo diversa indicazione), perché la conoscenza va condivisa.',
         }
     };
 
