@@ -56,6 +56,7 @@
             'projects.page_sub':      "Everything I've built: university coursework, internships, and personal experiments. The home page only shows a few highlights; this is the full list.",
             'projects.view_grid':     'View as grid',
             'projects.view_circuit':  'View as circuit',
+            'projects.close':         'Close',
 
             // ── Toolbox page ──────────────────────────────────────────────────
             'toolbox.page_label': '// toolbox',
@@ -255,6 +256,7 @@
             'projects.page_sub':      "Tutto quello che ho costruito: corsi universitari, tirocini ed esperimenti personali. La home mostra solo alcuni punti salienti, qui trovi la lista completa.",
             'projects.view_grid':     'Vedi come griglia',
             'projects.view_circuit':  'Vedi come circuito',
+            'projects.close':         'Chiudi',
 
             // ── Toolbox page ──────────────────────────────────────────────────
             'toolbox.page_label': '// toolbox',

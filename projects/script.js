@@ -27,54 +27,59 @@ if (fanWrapper && !window.prefersReducedMotion) {
         if (projectCard.closest('.circuit-popup, .circuit-window')) return;
         targetSpeed = BASE_SPEED;
     });
+    // Only runs while the card is actually on screen: the loop is stopped when
+    // the card scrolls away or sits in the hidden grid (circuit view).
+    let spinning = false;
     function spinFan() {
+        if (!spinning) return;
         currentSpeed += (targetSpeed - currentSpeed) * 0.05;
         currentAngle += currentSpeed;
         fanWrapper.style.transform = `rotate(${currentAngle}deg)`;
         requestAnimationFrame(spinFan);
     }
-    requestAnimationFrame(spinFan);
+    new IntersectionObserver((entries) => {
+        const visible = entries[entries.length - 1].isIntersecting;
+        if (visible && !spinning) { spinning = true; requestAnimationFrame(spinFan); }
+        else if (!visible) spinning = false;
+    }).observe(fanWrapper);
 }
 
-// ── LOADING AND EYE TRACKING EDGECV4SAFETY ──
-const edgeContainer = document.getElementById('edgecv-container');
+// ── INLINE SVG LOGOS ──
+// One fetch per URL, shared with circuit.js (the board's small node icons
+// use the same artwork), so the 300KB EdgeCV4Safety logo is downloaded once.
+const svgTextCache = {};
+window.fetchSvgText = function (url) {
+    if (!svgTextCache[url]) {
+        svgTextCache[url] = fetch(url).then((response) => {
+            if (!response.ok) throw new Error(response.status + ' ' + url);
+            return response.text();
+        });
+    }
+    return svgTextCache[url];
+};
 
-if (edgeContainer) {
-    fetch(edgeContainer.dataset.svgSrc)
-        .then(response => response.text())
-        .then(svgCode => {
-            edgeContainer.innerHTML = svgCode;
-            const edgeSvg = edgeContainer.querySelector('svg');
-            edgeSvg.classList.add('project-img');
-            initEyeTracking(edgeSvg);
+function injectLogo(containerId, onReady) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    window.fetchSvgText(container.dataset.svgSrc)
+        .then((svgCode) => {
+            container.innerHTML = svgCode;
+            const svg = container.querySelector('svg');
+            svg.classList.add('project-img');
+            svg.setAttribute('aria-hidden', 'true');
+            if (onReady) onReady(svg);
         })
-        .catch(err => console.error("Errore nel caricamento del logo EdgeCV: ", err));
+        .catch((err) => {
+            // Same fallback as a broken <img>: show the card's emoji placeholder.
+            console.error('Logo failed to load: ', err);
+            container.style.display = 'none';
+            if (container.nextElementSibling) container.nextElementSibling.style.display = 'flex';
+        });
 }
 
-const spaghettiContainer = document.getElementById('spaghetti-container');
-
-if (spaghettiContainer) {
-    fetch(spaghettiContainer.dataset.svgSrc)
-        .then(response => response.text())
-        .then(svgCode => {
-            spaghettiContainer.innerHTML = svgCode;
-            spaghettiContainer.querySelector('svg').classList.add('project-img');
-        })
-        .catch(err => console.error("Errore nel caricamento del logo Spaghetti: ", err));
-}
-
-const sliceContainer = document.getElementById('sliceceipt-container');
-
-if (sliceContainer) {
-    fetch(sliceContainer.dataset.svgSrc)
-        .then(response => response.text())
-        .then(svgCode => {
-            sliceContainer.innerHTML = svgCode;
-            const sliceSvg = sliceContainer.querySelector('svg');
-            sliceSvg.classList.add('project-img');
-        })
-        .catch(err => console.error("Errore nel caricamento del logo SliceCeipt: ", err));
-}
+injectLogo('edgecv-container', initEyeTracking);
+injectLogo('spaghetti-container');
+injectLogo('sliceceipt-container');
 
 function initEyeTracking(edgeSvg) {
     const pupilGroup = document.getElementById('pupil-focus-group');

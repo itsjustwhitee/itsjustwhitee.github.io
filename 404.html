@@ -69,6 +69,10 @@
             animation: fadeUp 0.6s ease both;
         }
 
+        .nf-content > main {
+            display: flex; flex-direction: column; align-items: center;
+        }
+
         /* ── GIANT 404 ── */
         .giant-404 {
             font-family: 'Syne', sans-serif;
@@ -138,6 +142,7 @@
 
     <!-- MAIN CONTENT -->
     <div class="nf-content">
+        <main id="main-content">
         <div class="giant-404">404</div>
         <p class="nf-label" data-i18n="notfound.label">// 404 · page not found</p>
         <h1 class="nf-title" data-i18n="notfound.title">This page doesn't exist.</h1>
@@ -151,6 +156,8 @@
                 <span data-i18n="notfound.btn">Back to home</span>
             </a>
         </div>
+        </main>
+
         <footer id="site-footer" class="site-footer" data-footer="full" data-copy-key="home.footer_copy"></footer>
 
 </div>

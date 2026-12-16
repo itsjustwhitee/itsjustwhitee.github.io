@@ -173,7 +173,6 @@ function buildViewToggle(stage, grid) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'circuit-view-toggle';
-    btn.setAttribute('aria-pressed', 'false');
     let showingGrid = false;
 
     function applyLabel() {
@@ -188,7 +187,6 @@ function buildViewToggle(stage, grid) {
         if (showingGrid) closeAnyOpenPanel();
         stage.classList.toggle('is-hidden', showingGrid);
         grid.classList.toggle('circuit-active', !showingGrid);
-        btn.setAttribute('aria-pressed', String(showingGrid));
         applyLabel();
     });
 
@@ -212,9 +210,7 @@ function runChargeAnimation(rendered, board) {
 
     rendered.traveledPaths.forEach(function (t) {
         const delay = (t.startDistance / totalDistance) * CHARGE_DURATION_MS;
-        const duration = Math.max(150, (t.length / totalDistance) * CHARGE_DURATION_MS);
         setTimeout(function () { t.el.classList.add('is-lit'); }, delay);
-        setTimeout(function () { t.el.classList.add('is-lit'); }, delay + duration);
     });
 
     rendered.nodeElements.forEach(function (n) {
@@ -416,11 +412,12 @@ function openWindow(project, triggerBtn) {
     panel.className = 'circuit-window';
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', projectTitle(project.cardEl));
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'circuit-window-close';
-    closeBtn.setAttribute('aria-label', 'Close');
+    closeBtn.setAttribute('aria-label', window.t ? window.t('projects.close') : 'Close');
     closeBtn.textContent = '×';
     closeBtn.addEventListener('click', closeAnyOpenPanel);
 
@@ -526,8 +523,7 @@ function initHashCrackerzExcite() {
 }
 
 function injectSvgWithUniqueIds(url, suffix, onReady) {
-    fetch(url)
-        .then(function (r) { return r.text(); })
+    window.fetchSvgText(url)
         .then(function (svgText) {
             const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
             const svg = doc.documentElement;
@@ -558,17 +554,24 @@ function injectSvgWithUniqueIds(url, suffix, onReady) {
         .catch(function (err) { console.error('circuit board icon fetch failed for ' + url, err); });
 }
 
-function initEdgeCVExcite() {
-    const btn = document.querySelector('.circuit-node-btn[data-slug="edgecv4safety"]');
+// Injects one project's logo SVG into its node button (ids suffixed so they
+// don't clash with the same artwork inside the project card) and hands it to
+// `setup` for the node-specific excite animation.
+function initInlineNodeIcon(slug, url, setup) {
+    const btn = getNodeButtonEl(slug);
     if (!btn) return;
-    injectSvgWithUniqueIds('/assets/projects/edgecv4safety.svg', '-board', function (svg) {
+    injectSvgWithUniqueIds(url, '-board', function (svg) {
         svg.classList.add('circuit-node-icon');
         svg.removeAttribute('width');
         svg.removeAttribute('height');
         btn.appendChild(svg);
-        boardIconEls['edgecv4safety'] = svg;
+        boardIconEls[slug] = svg;
+        if (!window.prefersReducedMotion) setup(svg);
+    });
+}
 
-        if (window.prefersReducedMotion) return;
+function initEdgeCVExcite() {
+    initInlineNodeIcon('edgecv4safety', '/assets/projects/edgecv4safety.svg', function (svg) {
         const pupil = svg.querySelector('#pupil-focus-group-board');
         if (!pupil) return;
         // No cursor to follow here, so each excite jumps the pupil to a
@@ -589,16 +592,7 @@ function initEdgeCVExcite() {
 }
 
 function initSliceCeiptExcite() {
-    const btn = document.querySelector('.circuit-node-btn[data-slug="sliceceipt"]');
-    if (!btn) return;
-    injectSvgWithUniqueIds('/assets/projects/sliceceipt.svg', '-board', function (svg) {
-        svg.classList.add('circuit-node-icon');
-        svg.removeAttribute('width');
-        svg.removeAttribute('height');
-        btn.appendChild(svg);
-        boardIconEls['sliceceipt'] = svg;
-
-        if (window.prefersReducedMotion) return;
+    initInlineNodeIcon('sliceceipt', '/assets/projects/sliceceipt.svg', function (svg) {
         window.Circuit.onNodeExcite('sliceceipt', function () {
             svg.classList.add('is-flapping');
             setTimeout(function () { svg.classList.remove('is-flapping'); }, 500);
@@ -607,16 +601,7 @@ function initSliceCeiptExcite() {
 }
 
 function initSpaghettiExcite() {
-    const btn = document.querySelector('.circuit-node-btn[data-slug="spaghetti"]');
-    if (!btn) return;
-    injectSvgWithUniqueIds('/assets/projects/spaghetti.svg', '-board', function (svg) {
-        svg.classList.add('circuit-node-icon');
-        svg.removeAttribute('width');
-        svg.removeAttribute('height');
-        btn.appendChild(svg);
-        boardIconEls['spaghetti'] = svg;
-
-        if (window.prefersReducedMotion) return;
+    initInlineNodeIcon('spaghetti', '/assets/projects/spaghetti.svg', function (svg) {
         window.Circuit.onNodeExcite('spaghetti', function () {
             svg.classList.add('is-squirming');
             setTimeout(function () { svg.classList.remove('is-squirming'); }, 900);
