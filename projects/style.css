@@ -215,15 +215,15 @@
    Home's pinned+recent selection can pair any two cards, so this can't be solved
    by curating card order the way the original hand-authored layout did. */
 .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+/* Surface, border, radius and hover come from shared.css's card tokens. */
 .project-card {
     position: relative;
-    background: #0b2b2d;
-    border: 1px solid rgba(var(--accent-rgb),0.4);
-    border-radius: var(--radius); padding: 0; overflow: hidden;
-    transition: transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275),
-                box-shadow 0.4s ease, border-color 0.4s ease;
+    background: var(--card-surface);
+    border: var(--card-border-w) solid var(--card-border);
+    border-radius: var(--radius-card); padding: 0; overflow: hidden;
+    transition: var(--card-transition);
 }
-.projects-grid .project-card:hover { transform: translateY(-7px); border-color: rgba(var(--accent-bright-rgb),0.65); box-shadow: 0 28px 60px rgba(0,0,0,0.55), 0 0 26px rgba(var(--accent-bright-rgb),0.25); }
+.projects-grid .project-card:hover { transform: var(--card-lift); border-color: var(--card-border-hover); box-shadow: var(--card-shadow-hover); }
 .project-img-wrap { overflow: hidden; background: rgba(var(--accent-rgb),0.08); display: flex; align-items: center; justify-content: center; }
 .project-img {
     width: 100%; height: 120px; object-fit: contain; display: block; padding: 12px;
@@ -237,7 +237,7 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 3rem; opacity: 0.35;
 }
-.project-body { padding: 26px 26px 22px; }
+.project-body { padding: var(--card-pad); }
 .project-card.featured {
     grid-column: span 2;
     display: grid; grid-template-columns: 1fr 1fr;
@@ -245,22 +245,22 @@
 .project-card.featured .project-img-wrap { height: 100%; }
 .project-card.featured .project-img { height: 100%; min-height: 200px; padding: 20px; }
 .project-card.featured .project-img-placeholder { height: 100%; min-height: 200px; }
-.project-card.featured .project-body { padding: 32px 30px 28px; }
+.project-card.featured .project-body { padding: calc(var(--card-pad) + 6px); }
 .project-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
 .project-badge {
-    font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase;
+    font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase;
     padding: 4px 10px; border-radius: 999px;
     background: rgba(var(--accent-bright-rgb),0.12); border: 1px solid rgba(var(--accent-bright-rgb),0.25); color: var(--accent-bright);
 }
 .project-badge.intern { background: rgba(255,168,0,0.1); border-color: rgba(255,168,0,0.25); color: #ffa800; }
-.project-year { font-size: 0.59rem; color: var(--text-muted); letter-spacing: 0.1em; }
+.project-year { font-size: var(--fs-xs); color: var(--text-muted); letter-spacing: 0.1em; }
 .project-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; color: #fff; line-height: 1.25; margin-bottom: 8px; }
-.project-card .tagline { font-size: 0.72rem; color: var(--accent-bright); margin-bottom: 12px; font-style: italic; opacity: 0.8; }
-.project-card .proj-desc { font-size: 0.78rem; color: var(--text-bio); line-height: 1.75; }
+.project-card .tagline { font-size: var(--fs-sm); color: var(--accent-bright); margin-bottom: 12px; font-style: italic; opacity: 0.8; }
+.project-card .proj-desc { font-size: var(--fs-sm); color: var(--text-bio); line-height: 1.75; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.tag { font-size: 0.56rem; padding: 3px 9px; border-radius: 6px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); letter-spacing: 0.05em; }
+.tag { font-size: var(--fs-xs); padding: 3px 9px; border-radius: 6px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); letter-spacing: 0.05em; }
 .project-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; flex-wrap: wrap; gap: 10px; }
-.project-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; color: var(--accent-bright); transition: gap 0.2s; text-decoration: none; }
+.project-link { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--accent-bright); transition: gap 0.2s; text-decoration: none; }
 /* Scoped to the base grid, not just for consistency with the other hover
    effects disabled inside a reparented card — gap is a real layout
    property, so animating it inside a popup/window's overflow:auto box
@@ -268,34 +268,21 @@
    right at the boundary. */
 .projects-grid .project-link:hover { gap: 10px; }
 .project-contributors { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.contrib-label { font-size: 0.56rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
-.contrib-chip { font-size: 0.57rem; padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); }
+.contrib-label { font-size: var(--fs-xs); color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.contrib-chip { font-size: var(--fs-xs); padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); }
 .project-stats { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-.stat-box { background: #0b2b2d; border: 1px solid rgba(var(--accent-rgb),0.4); border-radius: 12px; padding: 12px 14px; }
-.stat-box-label { font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-bright); margin-bottom: 4px; }
+.stat-box { background: var(--card-surface); border: var(--card-border-w) solid var(--card-border); border-radius: 12px; padding: 12px 14px; }
+.stat-box-label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-bright); margin-bottom: 4px; }
 .stat-box-value { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: #fff; }
-.stat-box-desc  { font-size: 0.67rem; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
+.stat-box-desc  { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
 
 /* ── VIEW-ALL CTA (home page only) ──────────────────────────────────── */
 .projects-view-all { text-align: center; margin-top: 40px; }
 
 /* ── /projects/ PAGE HEADER & WRAPPER ───────────────────────────────── */
+/* Header typography comes from shared.css's .section-head. */
 .projects-page { max-width: 1100px; margin: 0 auto; padding: 100px 28px 60px; }
-.projects-header { text-align: center; margin-bottom: 22px; }
-.projects-header h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(1.8rem, 5vw, 2.6rem);
-    font-weight: 800;
-    color: #fff;
-    line-height: 1.1;
-    margin-bottom: 10px;
-}
-.projects-header h1 .accent { color: var(--accent-bright); }
-/* :not(.header-label) - a bare "p" selector here also matches the label
-   paragraph above it, and at higher specificity than shared.css's own
-   .header-label rule (0,1,1 vs 0,1,0), silently overriding its intended
-   accent-bright color to this muted gray instead. */
-.projects-header p:not(.header-label) { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; max-width: 640px; margin: 0 auto; }
+.projects-header { margin-bottom: 22px; }
 
 /* ── TABLET ≤900px ───────────────────────────────────────────────────── */
 @media (max-width: 900px) {
@@ -326,7 +313,6 @@
     .projects-page { padding: 56px 18px 40px; }
 
     .projects-grid { gap: 14px; }
-    .project-body { padding: 18px 16px 16px; }
     /* Non-featured logos (HashCrackerz/RackController) were filling an aspect-ratio 1:1 box the full card width (~300px+) - shrink to a compact fixed height instead of scaling with card width */
     .project-card:not(.featured) .project-img-wrap { aspect-ratio: unset; height: var(--mobile-logo-size-sm); }
     .project-card:not(.featured) .project-img { height: 100%; padding: 14px; }
@@ -343,12 +329,8 @@
     #justwhitee-notes-card .project-img-wrap { height: var(--mobile-logo-size-sm); }
     #justwhitee-notes-card .project-img { width: 100%; height: 100%; padding: 24px; }
     .project-card h3 { font-size: 1.05rem; }
-    .project-card .tagline { font-size: 0.8rem; }
-    .project-card .proj-desc { font-size: 0.85rem; }
     .project-footer { flex-direction: column; align-items: flex-start; gap: 8px; }
     .project-stats { gap: 8px; }
     .stat-box-value { font-size: 1.2rem; }
-    /* Keep tags readable */
     .project-tags { gap: 5px; }
-    .tag { font-size: 0.6rem; }
 }

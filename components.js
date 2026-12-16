@@ -69,7 +69,7 @@
     function buildNav(el) {
         var active = el.dataset.active || '';
         var links  = NAV_LINKS.map(function (item) {
-            var cls  = item.key === active ? ' class="active"' : '';
+            var cls  = item.key === active ? ' class="active" aria-current="page"' : '';
             var i18n = item.i18n ? ' data-i18n="' + item.i18n + '"' : '';
             return '<li><a href="' + item.href + '"' + cls + i18n + '>' + item.label + '</a></li>';
         }).join('');
@@ -102,6 +102,21 @@
             '</div>';
         // i18n.js appends the language toggle into .nav-controls after this runs
         wireNavDropdown(el.querySelector('.nav-crumb-menu'));
+    }
+
+    // ── SKIP LINK ─────────────────────────────────────────────────────────────
+    // First focusable element on every page; jumps past the nav to <main id="main">.
+    // tabindex=-1 lets the jump move keyboard focus too, not just the scroll.
+    function injectSkipLink() {
+        var main = document.getElementById('main');
+        if (!main || document.querySelector('.skip-link')) return;
+        if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+        var a = document.createElement('a');
+        a.className = 'skip-link';
+        a.href = '#main';
+        a.setAttribute('data-i18n', 'a11y.skip');
+        a.textContent = 'Skip to content';
+        document.body.insertBefore(a, document.body.firstChild);
     }
 
     // ── NAV DROPDOWN INTERACTION ─────────────────────────────────────────────
@@ -1002,6 +1017,7 @@
     document.addEventListener('DOMContentLoaded', function () {
         var nav    = document.getElementById('site-nav');
         var footer = document.getElementById('site-footer');
+        injectSkipLink();
         if (nav)    buildNav(nav);
         if (footer) buildFooter(footer);
         hideDecorativeIcons();

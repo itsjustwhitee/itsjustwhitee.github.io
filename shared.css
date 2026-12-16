@@ -18,6 +18,35 @@
     --radius:        28px;
     --radius-sm:     18px;
     --grid-dot:      rgba(var(--accent-rgb),0.03);
+
+    /* Type scale. --fs-xs (12px) is the floor for anything people read:
+       labels, tags, meta lines, footer, nav, buttons, hints. Only purely
+       decorative glyphs may go below it. */
+    --fs-xs:   0.75rem;    /* 12px: labels, tags, meta, footer */
+    --fs-sm:   0.8125rem;  /* 13px: secondary copy, card descriptions */
+    --fs-base: 0.875rem;   /* 14px: body copy */
+    --fs-md:   1rem;
+    --fs-title: clamp(1.8rem, 5vw, 2.6rem); /* page/section titles (.section-head) */
+
+    /* Card surface, shared by every card-like block (project, resource,
+       contact, bento, CV/education, stat boxes). Brand tiles (bento,
+       contacts) keep their own background colours but use the same
+       radius, border, padding and hover. */
+    --radius-card:       var(--radius);
+    --radius-card-sm:    var(--radius-sm);   /* nested/compact cards */
+    --card-surface:      #0b2b2d;
+    --card-border-w:     1px;
+    --card-border:       rgba(var(--accent-rgb),0.4);
+    --card-border-hover: rgba(var(--accent-bright-rgb),0.65);
+    --card-pad:          24px;
+    --card-pad-sm:       18px;
+    --card-lift:         translateY(-5px);
+    --card-shadow-hover: 0 20px 50px rgba(0,0,0,0.5), 0 0 26px rgba(var(--accent-bright-rgb),0.25);
+    --card-transition:   transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275),
+                         box-shadow 0.35s ease, border-color 0.35s ease, filter 0.35s ease;
+}
+@media (max-width: 600px) {
+    :root { --card-pad: 18px; --card-pad-sm: 14px; --fs-title: 1.6rem; }
 }
 
 /* ── BREAKPOINT SCALE ───────────────────────────────────────────────────────
@@ -26,6 +55,7 @@
    should be one of these two tiers, not a one-off value:
 
      Nav chrome (site-nav, section-nav dots, footer link wrap):
+       900px — desktop and up: page links inline in the bar, no crumb menu
        768px — tablet: shrink logo/link sizing
        480px — phone:  shrink further, stack footer links
 
@@ -111,12 +141,62 @@ a { color: inherit; text-decoration: none; }
 
 /* ── TYPOGRAPHY ─────────────────────────────────────────────────────────── */
 .syne { font-family: 'Syne', sans-serif; }
-.section-label {
-    display: inline-block;
-    font-size: 0.7rem; letter-spacing: 0.25em;
+/* Eyebrow: the small "// label" above a title. .section-label (home
+   sections) and .header-label (page headers) are the same style. */
+.eyebrow, .section-label, .header-label {
+    display: block;
+    font-size: var(--fs-xs); letter-spacing: 0.25em;
     color: var(--accent-bright); text-transform: uppercase;
     opacity: 0.75; margin-bottom: 10px;
 }
+
+/* Section header: eyebrow + title + optional sub line. Centred on page
+   headers by adding .section-head-center. */
+.section-head { margin-bottom: 36px; }
+.section-head h1, .section-head h2, .section-head .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: var(--fs-title);
+    font-weight: 800; color: #fff; line-height: 1.1;
+}
+.section-head h1 .accent, .section-head h2 .accent,
+.section-head h1 span, .section-head h2 span { color: var(--accent-bright); }
+.section-head .section-sub {
+    font-size: var(--fs-sm); color: var(--text-muted);
+    line-height: 1.6; max-width: 640px; margin-top: 10px;
+}
+.section-head-center { text-align: center; }
+.section-head-center .section-sub { margin-left: auto; margin-right: auto; }
+
+/* Shared card surface for plain (non-brand) cards. */
+.card-surface {
+    position: relative;
+    background: var(--card-surface);
+    border: var(--card-border-w) solid var(--card-border);
+    border-radius: var(--radius-card);
+    transition: var(--card-transition);
+}
+@media (hover: hover) and (pointer: fine) {
+    .card-surface:hover {
+        transform: var(--card-lift);
+        border-color: var(--card-border-hover);
+        box-shadow: var(--card-shadow-hover);
+    }
+}
+
+/* ── SKIP LINK ──────────────────────────────────────────────────────────── */
+/* Injected by components.js as the first focusable element of every page. */
+.skip-link {
+    position: fixed; top: 10px; left: 10px; z-index: 10001;
+    padding: 10px 16px; border-radius: 999px;
+    background: var(--accent-bright); color: #0b1414;
+    font-size: var(--fs-sm); font-weight: 700;
+    transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .skip-link { transition: transform 0.2s ease; }
+}
+main:focus { outline: none; }
 
 /* ── PROFILE HEADER ─────────────────────────────────────────────────────── */
 .profile-header { text-align: center; margin-bottom: 60px; }
@@ -125,12 +205,6 @@ a { color: inherit; text-decoration: none; }
     border-radius: 50%; object-fit: cover;
     margin-bottom: 20px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-}
-.header-label {
-    display: block;
-    font-size: 0.75rem; letter-spacing: 0.25em;
-    color: var(--accent-bright); text-transform: uppercase;
-    margin-bottom: 10px; opacity: 0.75;
 }
 .profile-header h1 {
     font-family: 'Syne', sans-serif;
@@ -153,18 +227,16 @@ a { color: inherit; text-decoration: none; }
 /* ── CARD BASE ───────────────────────────────────────────────────────────── */
 .card-base {
     position: relative;
-    border-radius: var(--radius);
-    border: 1px solid rgba(var(--accent-rgb),0.2);
+    border-radius: var(--radius-card);
+    border: var(--card-border-w) solid var(--card-border);
     overflow: hidden; color: #fff; text-decoration: none;
-    transition:
-        transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275),
-        box-shadow 0.35s ease, border-color 0.35s ease, filter 0.35s ease;
+    transition: var(--card-transition);
 }
 @media (hover: hover) and (pointer: fine) {
     .card-base:hover {
-        transform: translateY(-5px) scale(1.02);
-        border-color: rgba(var(--accent-bright-rgb),0.4);
-        box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 28px rgba(var(--accent-bright-rgb),0.3);
+        transform: var(--card-lift);
+        border-color: var(--card-border-hover);
+        box-shadow: var(--card-shadow-hover);
         filter: brightness(1.07);
     }
     .card-base:hover .card-corner-icon { color: rgba(255,255,255,0.9); }
@@ -198,7 +270,7 @@ a { color: inherit; text-decoration: none; }
    slug color, not attempted here. */
 .card-slug {
     position: absolute; bottom: 13px; right: 16px;
-    font-size: 0.57rem; letter-spacing: 0.1em;
+    font-size: var(--fs-xs); letter-spacing: 0.1em;
     color: rgba(255,255,255,0.65);
     font-family: 'JetBrains Mono', monospace;
     z-index: 5; pointer-events: none; transition: color 0.3s ease;
@@ -234,8 +306,8 @@ a { color: inherit; text-decoration: none; }
    text and link labels, not decorative. Was 0.22/0.55/0.5, all measured under
    3:1 against the actual background. */
 .footer-copy {
-    font-size: 0.65rem; color: rgba(255,255,255,0.5);
-    line-height: 1.7; max-width: 520px;
+    font-size: var(--fs-xs); color: rgba(255,255,255,0.5);
+    line-height: 1.7; max-width: 560px;
 }
 .footer-copy a { color: rgba(var(--accent-bright-rgb),0.75); transition: color 0.2s ease; }
 .footer-links {
@@ -243,20 +315,20 @@ a { color: inherit; text-decoration: none; }
     justify-content: center; gap: 12px; flex-wrap: wrap;
 }
 .footer-links a {
-    font-size: 0.67rem; color: rgba(var(--accent-bright-rgb),0.75);
+    font-size: var(--fs-xs); color: rgba(var(--accent-bright-rgb),0.75);
     transition: color 0.2s ease;
     display: flex; align-items: center; gap: 5px;
 }
-.footer-sep { font-size: 0.55rem; color: rgba(255,255,255,0.3); }
+.footer-sep { font-size: var(--fs-xs); color: rgba(255,255,255,0.3); }
 /* Kept quiet on purpose: on its own line, grey instead of accent. */
 .footer-privacy {
     margin-top: -8px;
-    font-size: 0.6rem; color: rgba(255,255,255,0.4);
+    font-size: var(--fs-xs); color: rgba(255,255,255,0.45);
     transition: color 0.2s ease;
 }
 .footer-privacy:hover, .footer-privacy:focus-visible { color: rgba(255,255,255,0.7); }
 .footer-back {
-    font-size: 0.65rem; color: rgba(var(--accent-bright-rgb),0.5);
+    font-size: var(--fs-xs); color: rgba(var(--accent-bright-rgb),0.5);
     display: inline-flex; align-items: center; gap: 6px;
     transition: color 0.2s ease;
 }
@@ -319,7 +391,7 @@ a { color: inherit; text-decoration: none; }
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     background: linear-gradient(90deg, var(--accent), var(--accent-bright));
     color: #06110f;
-    font-size: 0.6rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+    font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
     padding: 4px 5px 4px 8px;
     cursor: move;
 }
@@ -329,7 +401,7 @@ a { color: inherit; text-decoration: none; }
     border: 1px solid;
     border-color: #fff #3a3a3a #3a3a3a #fff;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; line-height: 1; font-weight: 800;
+    font-size: 12px; line-height: 1; font-weight: 800;
     color: #111;
     cursor: pointer;
     display: flex; align-items: center; justify-content: center;
@@ -338,7 +410,7 @@ a { color: inherit; text-decoration: none; }
 .egg-window-close:hover { background: #ff5f56; color: #fff; }
 .egg-window-body {
     padding: 12px 12px 14px;
-    font-size: 0.68rem; line-height: 1.55;
+    font-size: var(--fs-xs); line-height: 1.55;
     color: var(--text-body);
 }
 .egg-window-trap-btn {
@@ -348,7 +420,7 @@ a { color: inherit; text-decoration: none; }
     border: 1px solid;
     border-color: rgba(255,255,255,0.5) rgba(0,0,0,0.4) rgba(0,0,0,0.4) rgba(255,255,255,0.5);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.66rem; font-weight: 700;
+    font-size: var(--fs-xs); font-weight: 700;
     padding: 8px 10px;
     cursor: pointer;
 }
@@ -362,12 +434,12 @@ a { color: inherit; text-decoration: none; }
 .tetris-canvas { background: #0a0f0f; border: 1px solid rgba(255,255,255,0.15); display: block; cursor: pointer; }
 .tetris-stats {
     display: flex; justify-content: space-between; width: 100%;
-    font-size: 0.56rem; color: var(--text-muted); text-align: center;
+    font-size: var(--fs-xs); color: var(--text-muted); text-align: center;
     line-height: 1.6; text-transform: uppercase; letter-spacing: 0.04em;
 }
-.tetris-stats b { display: block; color: var(--accent-bright); font-size: 0.78rem; }
-.tetris-hint { font-size: 0.52rem; color: var(--text-muted); text-align: center; line-height: 1.5; }
-.tetris-gameover { color: #ff6b6b; font-weight: 800; font-size: 0.66rem; text-align: center; }
+.tetris-stats b { display: block; color: var(--accent-bright); font-size: var(--fs-sm); }
+.tetris-hint { font-size: var(--fs-xs); color: var(--text-muted); text-align: center; line-height: 1.5; }
+.tetris-gameover { color: #ff6b6b; font-weight: 800; font-size: var(--fs-xs); text-align: center; }
 .tetris-controls { display: none; gap: 6px; width: 100%; }
 .tetris-btn {
     flex: 1; background: rgba(255,255,255,0.1); color: var(--text-body);
@@ -393,7 +465,7 @@ a { color: inherit; text-decoration: none; }
 }
 .scroll-push-label {
     position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
-    font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em;
+    font-family: 'JetBrains Mono', monospace; font-size: var(--fs-xs); letter-spacing: 0.08em;
     color: var(--accent-bright); text-transform: uppercase;
     opacity: 0; transition: opacity 0.2s ease;
     pointer-events: none; z-index: 9999;
@@ -467,12 +539,12 @@ body.konami-active::after {
     background: none; border: none; padding: 0; margin: 0;
     cursor: pointer; color: var(--accent-bright);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem; letter-spacing: 0.05em; line-height: 1;
+    font-size: var(--fs-xs); letter-spacing: 0.05em; line-height: 1;
     transition: opacity 0.2s ease;
 }
 .nav-crumb-current {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase;
     line-height: 1; /* no explicit value here meant the browser's default line-height
         (taller than the font's actual glyph height) was setting the row's real
         height, since .nav-crumb-row centers this against .nav-crumb-trigger's
@@ -534,7 +606,7 @@ body.konami-active::after {
 .nav-links a {
     display: block;
     padding: 8px 10px; border-radius: 8px;
-    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase;
     color: rgba(255,255,255,0.6); text-decoration: none;
     transition: color 0.2s ease, background 0.2s ease;
 }
@@ -542,6 +614,29 @@ body.konami-active::after {
 @media (hover: hover) and (pointer: fine) {
     .nav-crumb-trigger:hover { opacity: 0.6; }
     .nav-links a:hover { color: var(--accent-bright); background: rgba(255,255,255,0.06); }
+}
+
+/* ── NAV: INLINE LINKS (>=900px) ────────────────────────────────────────── */
+/* Wide screens have room for every page link, so the crumb chip and its
+   dropdown give way to the same <ul> laid out as a row. !important on the
+   collapse beats the inline display:none wireNavDropdown() leaves behind if
+   the menu was used at a narrower width before a resize. */
+@media (min-width: 900px) {
+    .nav-right { align-items: center; }
+    .nav-crumb-menu, .nav-crumb-menu.open {
+        align-self: center; margin-top: 0;
+        border: none; border-radius: 0; background: none; box-shadow: none;
+    }
+    .nav-crumb-row { display: none; }
+    .nav-links-collapse {
+        display: block !important;
+        visibility: visible; overflow: visible;
+    }
+    .nav-links {
+        flex-direction: row; gap: 4px;
+        padding: 0; opacity: 1; overflow: visible;
+    }
+    .nav-links a { padding: 7px 12px; border-radius: 999px; }
 }
 
 /* ── ICON WRAP ───────────────────────────────────────────────────────────── */
@@ -557,7 +652,7 @@ body.konami-active::after {
 .btn-pill {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 7px 16px; border-radius: 999px;
-    font-size: 0.72rem; font-weight: 700;
+    font-size: var(--fs-sm); font-weight: 700;
     font-family: 'JetBrains Mono', monospace;
     cursor: pointer; border: none; text-decoration: none;
     /* Full list lives here so variants (.btn-primary/.btn-ghost/page-specific ones)
@@ -606,7 +701,7 @@ a, button { touch-action: manipulation; }
     .nav-right     { min-height: 52px; }
     .nav-controls  { height: 52px; }
     .nav-crumb-menu     { margin-top: 13px; }
-    .nav-crumb-current { font-size: 0.62rem; letter-spacing: 0.07em; }
+    .nav-crumb-current { letter-spacing: 0.07em; }
 }
 
 @media (max-width: 480px) {
@@ -615,11 +710,11 @@ a, button { touch-action: manipulation; }
     .nav-right     { gap: 8px; min-height: 48px; }
     .nav-controls  { height: 48px; }
     .nav-crumb-menu     { margin-top: 13px; }
-    .nav-crumb-current { font-size: 0.58rem; letter-spacing: 0.03em; }
+    .nav-crumb-current { letter-spacing: 0.03em; }
     .nav-crumb-row      { padding: 4px 9px; gap: 5px; }
     /* Footer: links stay on one row while they fit and wrap otherwise; the
        "//" separators would dangle at line ends, so the gap replaces them */
     .footer-links { gap: 8px 16px; }
     .footer-sep   { display: none; }
-    .footer-copy  { font-size: 0.62rem; padding: 0 12px; }
+    .footer-copy  { padding: 0 12px; }
 }

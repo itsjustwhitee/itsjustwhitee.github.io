@@ -88,14 +88,7 @@
             margin-bottom: -8px;
         }
 
-        .nf-label {
-            font-size: 0.7rem;
-            letter-spacing: 0.3em;
-            color: var(--accent-bright);
-            opacity: 0.6;
-            text-transform: uppercase;
-            margin-bottom: 24px;
-        }
+        .nf-label { letter-spacing: 0.3em; margin-bottom: 24px; }
 
         .nf-title {
             font-family: 'Syne', sans-serif;
@@ -107,7 +100,7 @@
         }
 
         .nf-desc {
-            font-size: 0.85rem;
+            font-size: var(--fs-base);
             color: var(--text-bio);
             max-width: 400px;
             line-height: 1.7;
@@ -124,7 +117,7 @@
 
         .nf-hint {
             margin-top: 60px;
-            font-size: 0.6rem;
+            font-size: var(--fs-xs);
             letter-spacing: 0.15em;
             color: rgba(255,255,255,0.15);
         }
@@ -142,9 +135,9 @@
 
     <!-- MAIN CONTENT -->
     <div class="nf-content">
-        <main id="main-content">
+        <main id="main">
         <div class="giant-404">404</div>
-        <p class="nf-label" data-i18n="notfound.label">// 404 · page not found</p>
+        <p class="eyebrow nf-label" data-i18n="notfound.label">// 404 · page not found</p>
         <h1 class="nf-title" data-i18n="notfound.title">This page doesn't exist.</h1>
         <p class="nf-desc" data-i18n-html="notfound.desc">
             The link you followed is broken, expired, or never existed.<br>
