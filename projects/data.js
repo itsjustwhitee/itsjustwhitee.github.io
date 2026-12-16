@@ -33,7 +33,7 @@ const projects = [
         badgeVariant: 'intern',
         badgeText: 'Internship · Thesis',
         taglineText: '🛡️ AI-Driven Contextual Safety System for Industry 5.0',
-        descText: 'Modular Computer Vision system replacing physical safety barriers. Deployed on NVIDIA Jetson AGX Orin: YOLO + UniDepth/DepthAnything over ONNX Runtime, robot control via RTDE, real-time proximity awareness for Universal Robots.',
+        descText: 'Modular Computer Vision system replacing physical safety barriers. Deployed on NVIDIA Jetson AGX Orin with YOLO + UniDepth/DepthAnything over ONNX Runtime, robot control via RTDE and real-time proximity awareness for Universal Robots.',
         tags: ['Python', 'ONNX', 'CUDA/TensorRT', 'YOLO', 'UniDepth', 'DepthAnything', 'RTDE', 'Docker', 'Aravis'],
         links: [
             { icon: 'fa-brands fa-github', label: 'GitHub', url: 'https://github.com/EdgeCV4Safety/EdgeCV4Safety', trailing: 'arrow-right' },
@@ -41,7 +41,7 @@ const projects = [
         contributors: ['Riccardo Venanzi', 'Davide Tazzioli'],
         stats: [
             { labelI18nKey: 'stat1_lbl', labelText: 'Inference', value: '~5 FPS', descI18nKey: 'stat1_desc', descText: 'on Jetson AGX Orin via TensorRT' },
-            { labelI18nKey: 'stat2_lbl', labelText: 'Architecture', descI18nKey: 'stat2_desc', descText: 'Super-repo with Git Submodules: strict decoupling of Vision and Robot Control components.' },
+            { labelI18nKey: 'stat2_lbl', labelText: 'Architecture', descI18nKey: 'stat2_desc', descText: 'Super-repo with Git Submodules, with Vision and Robot Control strictly decoupled.' },
         ],
         image: { mode: 'svg-inject', visualId: 'edgecv-container', fetchSrc: '/assets/projects/edgecv4safety.svg', placeholderEmoji: '🤖' },
     },
@@ -74,7 +74,7 @@ const projects = [
         badgeText: 'Personal',
         taglineHtml: true,
         taglineText: '❄️ Smart Cooling &amp; IoT Ecosystem',
-        descText: 'Custom cooling system for a DIY network rack on ESP32-S3. Decoupled: C++ REST firmware + Nginx/Docker frontend. Dynamic PWM fan control, OLED night-mode display, real-time web dashboard.',
+        descText: 'Custom cooling system for a DIY network rack on ESP32-S3. Decoupled, with C++ REST firmware and an Nginx/Docker frontend. Dynamic PWM fan control, OLED night-mode display, real-time web dashboard.',
         tags: ['C++', 'ESP32-S3', 'Docker', 'Nginx', 'HTML/JS', 'JSON'],
         links: [
             { icon: 'fa-brands fa-github', label: 'GitHub', url: 'https://github.com/itsjustwhitee/RackController', trailing: 'arrow-right' },
@@ -91,7 +91,7 @@ const projects = [
         featured: false,
         badgeText: 'Personal',
         taglineText: '🧾 Split Shared Receipts, Down to the Cent',
-        descText: 'Mobile-first PWA for splitting a shared receipt (photo, PDF, or manual entry) among multiple people, item by item. Fully static and offline-capable: OCR and parsing run client-side, no backend, no accounts.',
+        descText: 'Mobile-first PWA for splitting a shared receipt (photo, PDF, or manual entry) among multiple people, item by item. Fully static and offline-capable. OCR and parsing run client-side, with no backend and no accounts.',
         tags: ['SvelteKit', 'TypeScript', 'Vite PWA', 'Vitest'],
         links: [
             { icon: 'fa-brands fa-github', label: 'GitHub', url: 'https://github.com/itsjustwhitee/slice-ceipt', trailing: 'arrow-right' },
@@ -109,7 +109,7 @@ const projects = [
         featured: false,
         badgeText: 'Open Source',
         taglineText: '📝 A Modern Typst Template for University Notes',
-        descText: 'Typst template for clean lecture notes: styled cover page, automatic table of contents, callouts and inline annotations. Published on Typst Universe, used in several course-note repos including ICCBD-notes.',
+        descText: 'Typst template for clean lecture notes, with a styled cover page, automatic table of contents, callouts and inline annotations. Published on Typst Universe, used in several course-note repos including ICCBD-notes.',
         tags: ['Typst', 'Template', 'Typography', 'AGPL-3.0'],
         links: [
             { icon: 'fa-solid fa-cube', label: 'Typst Universe', url: 'https://typst.app/universe/package/justwhitee-notes/', trailing: 'arrow-right' },
@@ -127,7 +127,7 @@ const projects = [
         featured: false,
         badgeText: 'Open Source',
         taglineText: '🍝 Monitor, Slice and Print from Your Phone',
-        descText: 'Phone-first web app to run your 3D printers: share a model or a link, place it on the plate in 3D, slice it with the OrcaSlicer CLI (multi-colour and filament mapping included) and print. A queue with timed starts, live status, camera and timelapses keep an eye on every print. Printers plug in through adapters; the first one supports the Elegoo Centauri Carbon 2.',
+        descText: 'Phone-first web app to run your 3D printers. Share a model or a link, place it on the plate in 3D, slice it with the OrcaSlicer CLI (multi-colour and filament mapping included) and print. A queue with timed starts, live status, camera and timelapses keep an eye on every print. Printers plug in through adapters; the first one supports the Elegoo Centauri Carbon 2.',
         tags: ['Python', 'FastAPI', 'OrcaSlicer', 'PWA', 'MIT'],
         links: [
             { icon: 'fa-brands fa-github', label: 'GitHub', url: 'https://github.com/itsjustwhitee/spaghetti', trailing: 'arrow-right' },

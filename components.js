@@ -574,8 +574,8 @@
         setTimeout(function () { document.body.classList.remove('konami-active'); }, 2600);
 
         var msg = window.currentLang === 'it'
-            ? '🕵️ hai scovato la parola magica: bravo detective, ma qui non c\'è nessun tesoro nascosto.'
-            : '🕵️ you found the magic word: nice detective work, but there\'s no hidden treasure here.';
+            ? '🕵️ hai scovato la parola magica, bravo detective, ma qui non c\'è nessun tesoro nascosto.'
+            : '🕵️ you found the magic word, nice detective work, but there\'s no hidden treasure here.';
         var toast = document.createElement('div');
         toast.className = 'konami-toast';
         toast.textContent = msg;
