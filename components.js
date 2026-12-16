@@ -982,7 +982,7 @@
     }
 
     // ── ACCESSIBILITY HELPERS ─────────────────────────────────────────────────
-    // Font Awesome glyphs are decorative here: the text next to them (or the
+    // Icon glyphs are decorative here: the text next to them (or the
     // element's own aria-label) carries the meaning.
     function hideDecorativeIcons() {
         var sel = 'i.fa-solid, i.fa-brands, i.fa-regular';

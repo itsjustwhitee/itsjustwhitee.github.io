@@ -69,7 +69,7 @@ A static personal website hosted on **GitHub Pages** with Cloudflare as CDN and 
 
 ## Shared `<head>` (no build step, still no duplication)
 
-Every page is still a complete, independent HTML file - no bundler/SSG. But the boilerplate each one needs (charset/viewport, `shared.css`, Font Awesome, Google Fonts, favicons/manifest/theme-color, `components.js`+`i18n.js`) isn't hand-copied anymore. It lives once in [`partials/shared-head.html`](partials/shared-head.html) and gets synced into each page between a marker pair:
+Every page is still a complete, independent HTML file - no bundler/SSG. But the boilerplate each one needs (charset/viewport, `shared.css`, the icon sprite CSS (`assets/icons/icons.css`), Google Fonts, favicons/manifest/theme-color, `components.js`+`i18n.js`) isn't hand-copied anymore. It lives once in [`partials/shared-head.html`](partials/shared-head.html) and gets synced into each page between a marker pair:
 
 ```html
 <!-- SHARED-HEAD:START -->
