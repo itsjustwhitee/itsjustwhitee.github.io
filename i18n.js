@@ -53,7 +53,7 @@
             'projects.contrib_label': 'with',
             'projects.view_all':      'View all projects',
             'projects.page_label':    '// projects',
-            'projects.page_sub':      "Everything I've built, from university coursework and internships to personal experiments. The home page only shows a few highlights, this is the full list.",
+            'projects.page_sub':      "Everything I've built, from university coursework and internships to personal experiments. The home page only shows a few highlights. Here is the full list.",
             'projects.view_grid':     'View as grid',
             'projects.view_circuit':  'View as circuit',
             'projects.close':         'Close',
