@@ -18,7 +18,7 @@
     margin: 0 auto 6px;
     padding: 7px 18px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
+    font-size: var(--fs-xs);
     letter-spacing: 0.08em;
     color: var(--accent-bright);
     background: rgba(var(--accent-rgb), 0.08);
@@ -242,7 +242,7 @@
     max-height: 82vh;
     overflow-y: auto;
     scrollbar-gutter: stable;
-    border-radius: var(--radius);
+    border-radius: var(--radius-card);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 24px rgba(var(--accent-bright-rgb), 0.25);
 }
 
@@ -289,7 +289,7 @@
     max-height: 90vh;
     overflow-y: auto;
     scrollbar-gutter: stable;
-    border-radius: var(--radius);
+    border-radius: var(--radius-card);
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 32px rgba(var(--accent-bright-rgb), 0.3);
 }
 

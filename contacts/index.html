@@ -42,17 +42,15 @@
         min-height: 110px; width: 100%;
         display: flex; align-items: center; justify-content: center;
         cursor: pointer; text-decoration: none; overflow: hidden;
-        border-radius: var(--radius);
-        border: 1px solid rgba(255,255,255,0.09);
-        transition:
-            transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275),
-            box-shadow 0.35s ease, border-color 0.35s ease, filter 0.35s ease;
+        border-radius: var(--radius-card);
+        border: var(--card-border-w) solid var(--card-border);
+        transition: var(--card-transition);
     }
 
     /* Shimmer — identico a .card-base in shared.css */
     .action-card::after {
         content: '';
-        position: absolute; inset: 0; border-radius: var(--radius);
+        position: absolute; inset: 0; border-radius: var(--radius-card);
         background: linear-gradient(115deg,
             transparent 0%, rgba(255,255,255,0.04) 40%,
             rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.04) 60%, transparent 100%);
@@ -63,9 +61,9 @@
     /* Hover identico a .card-base — solo pointer devices */
     @media (hover: hover) and (pointer: fine) {
         .action-card:hover {
-            transform: translateY(-5px) scale(1.02);
-            border-color: rgba(var(--accent-bright-rgb),0.4);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 18px rgba(var(--accent-rgb),0.18);
+            transform: var(--card-lift);
+            border-color: var(--card-border-hover);
+            box-shadow: var(--card-shadow-hover);
             filter: brightness(1.07);
         }
         .action-card:hover::after { animation: shimmer 0.65s ease forwards; }
@@ -86,7 +84,8 @@
     .card-content {
         position: relative; z-index: 2;
         display: flex; align-items: center;
-        gap: 20px; padding: 24px 32px; width: 100%;
+        gap: 20px; padding: var(--card-pad); width: 100%;
+        padding-bottom: calc(var(--card-pad) + 14px); /* clear the .card-slug in the corner */
     }
 
     .card-icon-wrap {
@@ -106,17 +105,11 @@
         color: #fff; line-height: 1.2;
     }
     .card-text p {
-        font-size: 0.72rem;
-        color: rgba(255,255,255,0.55); line-height: 1.4;
+        font-size: var(--fs-sm);
+        color: rgba(255,255,255,0.65); line-height: 1.4;
     }
 
-    .card-slug {
-        position: absolute; bottom: 12px; right: 16px;
-        font-size: 0.55rem; letter-spacing: 0.1em;
-        color: rgba(255,255,255,0.65);
-        font-family: 'JetBrains Mono', monospace;
-        z-index: 5; pointer-events: none; transition: color 0.3s ease;
-    }
+    /* .card-slug comes from shared.css */
 
     /* ── PHONE REVEAL ────────────────────────────────────────────────── */
     .phone-reveal {
@@ -161,7 +154,7 @@
         </header>
 
         <!-- CONTACT CARDS — classe reveal per lo scroll observer -->
-        <main class="contact-grid">
+        <main id="main" class="contact-grid">
 
             <!-- WHATSAPP -->
             <div class="action-card reveal" onclick="openWhatsapp()" role="button" tabindex="0" style="cursor:pointer;"

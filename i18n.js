@@ -29,6 +29,7 @@
             'nav.toolbox':    '// toolbox',
             'nav.cv':         '// cv',
             'nav.menu':       '// menu',
+            'a11y.skip':      'Skip to content',
 
             // ── Home: hero ───────────────────────────────────────────────────
             'hero.eyebrow':      '// hello world it\'s justwhitee',
@@ -229,6 +230,7 @@
             'nav.toolbox':    '// toolbox',
             'nav.cv':         '// cv',
             'nav.menu':       '// menu',
+            'a11y.skip':      'Vai al contenuto',
 
             // ── Home: hero ───────────────────────────────────────────────────
             'hero.eyebrow':      '// hello world it\'s justwhitee',
@@ -489,7 +491,7 @@
             'color:var(--accent-bright)',
             'cursor:pointer',
             'font-family:\'JetBrains Mono\',monospace',
-            'font-size:0.67rem',
+            'font-size:var(--fs-xs)',
             'letter-spacing:0.1em',
             'padding:3px 9px',
             'border-radius:999px',
